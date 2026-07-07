@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terimbere Finance | Own Your Moto, Pay As You Grow</title>
+<meta name="description" content="Motorcycle financing made easy — low deposit, flexible weekly payments, fast approval for boda-boda riders across Rwanda." />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+
+:root {
+  --primary-green: #1B7A43;
+  --secondary-green: #4CAF6D;
+  --dark-green: #0E3D22;
+  --light-green: #F0F9F3;
+  --border-green: #D3EADA;
+  --foreground: #223028;
+  --text-light: #5C6F63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--foreground);
+  background: var(--light-green);
+  line-height: 1.6;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+  color: var(--dark-green);
+  font-weight: 700;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============ HEADER ============ */
+.nh-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 20px rgba(27, 122, 67, .1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 10%;
+  z-index: 1000;
+}
+
+.nh-logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-green);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nh-logo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-green);
+}
+
+.nh-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  color: var(--primary-green);
+  z-index: 1001;
+}
+
+.nh-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nh-nav a {
+  text-decoration: none;
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color .25s;
+}
+
+.nh-nav a:hover {
+  color: var(--primary-green);
+}
+
+@media (max-width: 768px) {
+  .nh-hamburger {
+    display: block;
+  }
+  .nh-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: -10px 0 30px rgba(14, 61, 34, .15);
+    transition: right .4s cubic-bezier(.4, 0, .2, 1);
+    padding: 90px 0 30px;
+  }
+  .nh-nav.open {
+    right: 0;
+  }
+  .nh-nav ul {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    width: 100%;
+  }
+  .nh-nav ul li {
+    border-bottom: 1px solid var(--border-green);
+  }
+  .nh-nav ul li:first-child {
+    border-top: 1px solid var(--border-green);
+  }
+  .nh-nav ul li a {
+    display: block;
+    text-align: left;
+    padding: 18px 28px;
+    font-size: 16px;
+    transition: background .2s, padding-left .2s;
+  }
+  .nh-nav ul li a:hover {
+    background: var(--light-green);
+    color: var(--primary-green);
+    padding-left: 36px;
+  }
+}
+
+/* ============ BUTTONS ============ */
+.btn-prime {
+  display: inline-block;
+  background: var(--primary-green);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+.btn-prime:hover {
+  background: var(--dark-green);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--secondary-green) !important;
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-green);
+  border: 1.5px solid var(--primary-green);
+  padding: 9px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all .35s;
+}
+
+.btn-outline:hover {
+  background: var(--primary-green);
+  color: #fff;
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: 100px 10%;
+  background: #fff;
+}
+
+.section-tight {
+  padding: 60px 10%;
+  background: #fff;
+}
+
+@media (max-width: 992px) {
+  .section {
+    padding: 80px 5%;
+  }
+  .section-tight {
+    padding: 50px 5%;
+  }
+}
+
+.bg-soft {
+  background: var(--light-green);
+}
+
+.bg-blue {
+  background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+  color: #fff;
+}
+
+.bg-blue h1, .bg-blue h2, .bg-blue h3, .bg-blue h4 {
+  color: #fff;
+}
+
+.bg-blue p {
+  color: rgba(255, 255, 255, .85);
+}
+
+.bg-blue .section-header h2::after {
+  background: var(--secondary-green);
+}
+
+.bg-tint {
+  background: linear-gradient(180deg, #fff 0%, var(--light-green) 100%);
+}
+
+/* ============ SECTION TITLES ============ */
+.section-header {
+  max-width: 700px;
+  margin: 0 0 60px 0;
+  text-align: left;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  display: inline-block;
+  position: relative;
+}
+
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 4px;
+  background: var(--secondary-green);
+  margin: 10px 0 0 0;
+  border-radius: 2px;
+}
+
+.section-header p {
+  color: var(--text-light);
+  font-size: 17px;
+}
+
+@media (min-width: 993px) {
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+  }
+  .section-header h2 {
+    font-size: 34px;
+  }
+  .section-header h2::after {
+    margin: 10px auto 0 auto;
+  }
+}
+
+/* ============ HERO ============ */
+.hero-slider {
+  margin-top: 74px;
+  height: 80vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--dark-green);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(14, 61, 34, .90) 30%, rgba(14, 61, 34, .5) 60%, rgba(14, 61, 34, 0) 100%);
+  z-index: 1;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 650px;
+  padding: 0 20px;
+  margin-left: 10%;
+}
+
+.slide-content h1 {
+  color: #fff;
+  font-size: 50px;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+
+.slide-content p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: rgba(255, 255, 255, .9);
+}
+
+@media (max-width: 768px) {
+  .slide-overlay {
+    background: linear-gradient(to top, rgba(14, 61, 34, .88) 25%, rgba(14, 61, 34, .45) 55%, rgba(14, 61, 34, 0) 90%);
+  }
+  .slide-content {
+    margin-left: 5%;
+    padding-bottom: 60px;
+  }
+  .slide-content h1 {
+    font-size: 32px;
+  }
+}
+
+.slide-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.slide-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  border: none;
+  background: rgba(255, 255, 255, .5);
+  cursor: pointer;
+  transition: all .3s;
+  padding: 0;
+}
+
+.slide-dots button.active {
+  width: 30px;
+  background: var(--secondary-green);
+}
+
+.slide-dots.light button.active {
+  background: #fff;
+}
+
+.slide-dots.light button {
+  background: rgba(255, 255, 255, .45);
+}
+
+/* ============ ABOUT ============ */
+.about-section {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-text, .about-image {
+  flex: 1 1 320px;
+}
+
+.about-text h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(27, 122, 67, .12);
+}
+
+/* ============ METRICS ============ */
+.metrics {
+  border-top: 1px solid var(--border-green);
+  border-bottom: 1px solid var(--border-green);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.metric h3 {
+  color: var(--primary-green);
+  font-size: 42px;
+  margin-bottom: 5px;
+}
+
+.metric p {
+  color: var(--text-light);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ============ MOTO PLANS ============ */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 35px;
+}
+
+.course-card {
+  background: #fff;
+  border: 1px solid var(--border-green);
+  border-top: 5px solid var(--primary-green);
+  border-radius: 6px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(27, 122, 67, .1);
+  border-color: var(--secondary-green);
+}
+
+.course-card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.course-card > div > p {
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.course-meta {
+  display: flex;
+  gap: 20px;
+  margin: 22px 0 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-green);
+  flex-wrap: wrap;
+}
+
+.course-meta span {
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-meta i {
+  color: var(--secondary-green);
+}
+
+.course-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.course-bottom a.syllabus {
+  color: var(--primary-green);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============ GALLERY ============ */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.facility {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 250px;
+  border: 1px solid var(--border-green);
+}
+
+.facility img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.facility:hover img {
+  transform: scale(1.08);
+}
+
+/* ============ CTA BAND ============ */
+.cta-band {
+  background: linear-gradient(120deg, var(--dark-green) 0%, var(--primary-green) 60%, #279653 100%);
+  padding: 70px 10%;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-blob {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.blob1 {
+  right: -120px;
+  top: -120px;
+  width: 380px;
+  height: 380px;
+  background: rgba(76, 175, 109, .2);
+  filter: blur(10px);
+}
+
+.blob2 {
+  left: -80px;
+  bottom: -80px;
+  width: 240px;
+  height: 240px;
+  background: rgba(255, 255, 255, .06);
+}
+
+.cta-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cta-text {
+  flex: 1 1 360px;
+}
+
+.cta-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.cta-text h2 {
+  color: #fff;
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.cta-text p {
+  color: rgba(255, 255, 255, .88);
+  font-size: 17px;
+  max-width: 540px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  color: var(--primary-green);
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+  transition: all .3s;
+}
+
+.cta-apply:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
+  color: var(--dark-green);
+}
+
+.cta-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+  border: 2px solid rgba(255, 255, 255, .6);
+  transition: all .3s;
+}
+
+.cta-explore:hover {
+  background: #fff;
+  color: var(--primary-green);
+  border-color: #fff;
+}
+
+/* ============ PARTNERS ============ */
+.partners {
+  text-align: center;
+  border-bottom: 1px solid var(--border-green);
+}
+
+.partners-label {
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.partners-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  opacity: .65;
+}
+
+.partners-row i {
+  font-size: 42px;
+  color: var(--dark-green);
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonial-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.testimonial-track {
+  position: relative;
+  min-height: 380px;
+}
+
+.testimonial {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s, transform .6s;
+  pointer-events: none;
+  background: #fff;
+  padding: 60px 40px 45px;
+  border-radius: 12px;
+  border: 1px solid var(--border-green);
+  box-shadow: 0 20px 50px rgba(14, 61, 34, .15);
+  text-align: center;
+}
+
+.testimonial.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+
+.testi-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin: -110px auto 20px;
+  border: 5px solid #fff;
+  box-shadow: 0 8px 22px rgba(14, 61, 34, .25);
+  overflow: hidden;
+  background: var(--light-green);
+}
+
+.testi-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial .quote-i {
+  color: var(--secondary-green);
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+.testimonial blockquote {
+  font-size: 17px;
+  font-style: italic;
+  color: var(--foreground);
+  margin: 0 0 22px;
+  line-height: 1.7;
+}
+
+.testi-name {
+  font-weight: 700;
+  color: var(--primary-green);
+  font-size: 16px;
+}
+
+.testi-role {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.testimonial-wrap .slide-dots {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* ============ NEWS ============ */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.news-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-green);
+  display: flex;
+  flex-direction: column;
+  transition: all .35s;
+}
+
+.news-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(27, 122, 67, .14);
+  border-color: var(--secondary-green);
+}
+
+.news-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.news-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.news-card:hover .news-img img {
+  transform: scale(1.06);
+}
+
+.news-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--secondary-green);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.news-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.news-body h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.news-body p {
+  color: var(--text-light);
+  font-size: 15px;
+  flex: 1;
+}
+
+.news-link {
+  margin-top: 20px;
+  color: var(--primary-green);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============ FAQ ============ */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border: 1px solid var(--border-green);
+  margin-bottom: 15px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.faq-question {
+  background: var(--light-green);
+  padding: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dark-green);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  transition: max-height .3s ease, padding .3s ease;
+  color: var(--text-light);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 400px;
+  padding: 20px;
+}
+
+.faq-item.open .faq-question i {
+  transform: rotate(180deg);
+}
+
+.faq-question i {
+  transition: transform .3s;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  background: linear-gradient(180deg, var(--dark-green) 0%, #06210F 100%);
+  color: #fff;
+  padding: 70px 10% 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-col h4 {
+  color: #fff;
+  font-size: 17px;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.footer-col h4 span {
+  display: block;
+  width: 35px;
+  height: 3px;
+  background: var(--secondary-green);
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin-bottom: 12px;
+}
+
+.footer-col li a {
+  color: rgba(255, 255, 255, .7);
+  text-decoration: none;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .25s;
+}
+
+.footer-col li a:hover {
+  color: var(--secondary-green);
+  padding-left: 6px;
+}
+
+.footer-col li a i {
+  font-size: 11px;
+}
+
+.footer-col p {
+  color: rgba(255, 255, 255, .75);
+  margin-bottom: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.footer-col p a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-col p i {
+  color: var(--secondary-green);
+}
+
+.brand-col .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.brand-col .footer-logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-col p {
+  color: rgba(255, 255, 255, .7);
+  margin-bottom: 22px;
+  line-height: 1.7;
+  display: block;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all .3s;
+}
+
+.socials a:hover {
+  background: var(--secondary-green);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .55);
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ============ FLOATING WHATSAPP BUTTON ============ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  z-index: 1500;
+  transition: transform .3s;
+  animation: wa-pulse 2.4s infinite;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  color: #fff;
+}
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 8px 24px rgba(0, 0, 0, .25), 0 0 0 0 rgba(37, 211, 102, .5); }
+  70% { box-shadow: 0 8px 24px rgba(0, 0, 0, .25), 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 8px 24px rgba(0, 0, 0, .25), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
+    bottom: 18px;
+    right: 18px;
+  }
+}
+
+/* ============ APPLY POPUP ============ */
+.apply-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 33, 15, .6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.apply-popup-overlay.show {
+  display: flex;
+}
+
+.apply-popup {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 420px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+  animation: popup-in .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.apply-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(6, 33, 15, .55);
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background .25s;
+}
+
+.apply-popup-close:hover {
+  background: var(--dark-green);
+}
+
+.apply-popup-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.apply-popup-body {
+  padding: 26px 28px 30px;
+  text-align: center;
+}
+
+.apply-popup-body h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.apply-popup-body p {
+  color: var(--text-light);
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="nh-header">
+  <a href="index.html" class="nh-logo">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJHGTOAk1H5afQac9RsnuEAIPewemYXisf_9KSDrZBnw&s" alt="Terimbere Finance logo" />
+    Terimbere Finance
+  </a>
+  <button class="nh-hamburger" id="hamburgerBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars" id="hamburgerIcon"></i></button>
+  <nav class="nh-nav" id="mainNav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="motorcycles.html">Motorcycles</a></li>
+      <li><a href="apply.html">Apply</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO SLIDER -->
+<section id="home" class="hero-slider">
+  <div class="slide active" style="background-image:url('s7.jpeg')">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h1>Own Your Moto, Pay As You Grow</h1>
+      <p>Get on a brand-new motorcycle today with a low deposit, then pay it off in simple weekly or monthly installments while you earn.</p>
+      <a href="apply.html" class="btn-prime btn-secondary">Apply Now</a>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('s4.jpeg')">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h1>Low Deposit, Fast Approval</h1>
+      <p>Pay as little as 20% upfront and ride away the same day. Our team reviews and approves most applications within 24 hours.</p>
+      <a href="apply.html" class="btn-prime btn-secondary">Check Eligibility</a>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('s3.jpeg')">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h1>Built for Boda-Boda Riders</h1>
+      <p>Flexible payment plans designed around your daily earnings, so growing your income and owning your moto go hand in hand.</p>
+      <a href="motorcycles.html" class="btn-prime btn-secondary">View Motorcycles</a>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('s4.jpeg')">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h1>Visit One of Our Branches</h1>
+      <p>Talk to our advisors in person, see the models available, and start your application the same day.</p>
+      <a href="contact.html" class="btn-prime btn-secondary">Find a Branch</a>
+    </div>
+  </div>
+
+  <div class="slide-dots" id="heroDots"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about-section">
+  <div class="about-text">
+    <h2>Who We Are</h2>
+    <p>Terimbere Finance exists to put riders on the road without forcing them to save for years first. We finance quality motorcycles and let you pay them off gradually as you earn.</p>
+    <p>We work directly with trusted dealers and insurance partners so every moto we finance is registered, insured, and ready to work for you from day one.</p>
+    <a href="about.html" class="btn-prime">Learn More</a>
+  </div>
+  <div class="about-image">
+    <img src="sadi2.jpeg" alt="Rider with his new motorcycle" />
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section-tight metrics">
+  <div class="metric"><h3 data-count="92" data-suffix="%">0</h3><p>Applications Approved</p></div>
+  <div class="metric"><h3 data-count="24" data-suffix="h">0</h3><p>Average Approval Time</p></div>
+  <div class="metric"><h3 data-count="15" data-suffix="+">0</h3><p>Branches Across Rwanda</p></div>
+  <div class="metric"><h3 data-count="3500" data-suffix="+">0</h3><p>Motorcycles Financed</p></div>
+</section>
+
+<!-- MOTO PLANS -->
+<section id="motorcycles" class="section">
+  <div class="section-header">
+    <h2>Motorcycle Financing Plans</h2>
+    <p>Choose a model that fits your route and your budget. Every plan includes registration and first-year insurance.</p>
+  </div>
+  <div class="course-grid">
+
+    <div class="course-card">
+      <div>
+        <h3>TVS HLX 150</h3>
+        <p>A reliable, fuel-efficient workhorse trusted by riders across Kigali for daily passenger and delivery trips.</p>
+      </div>
+      <div class="course-meta">
+        <span><i class="fa-solid fa-coins"></i> 20% Deposit</span>
+        <span><i class="fa-solid fa-calendar-days"></i> 18 Months</span>
+      </div>
+      <div class="course-bottom">
+        <a href="motorcycles.html" class="syllabus">Plan Details <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="apply.html" class="btn-prime btn-sm">Apply Now</a>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div>
+        <h3>Bajaj Boxer BM150</h3>
+        <p>Rugged and easy to maintain, built for long distances on both paved roads and rougher rural routes.</p>
+      </div>
+      <div class="course-meta">
+        <span><i class="fa-solid fa-coins"></i> 25% Deposit</span>
+        <span><i class="fa-solid fa-calendar-days"></i> 24 Months</span>
+      </div>
+      <div class="course-bottom">
+        <a href="motorcycles.html" class="syllabus">Plan Details <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="apply.html" class="btn-prime btn-sm">Apply Now</a>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div>
+        <h3>Haojue DK150</h3>
+        <p>A smooth, modern ride with strong resale value — a popular pick among riders upgrading their first moto.</p>
+      </div>
+      <div class="course-meta">
+        <span><i class="fa-solid fa-coins"></i> 20% Deposit</span>
+        <span><i class="fa-solid fa-calendar-days"></i> 20 Months</span>
+      </div>
+      <div class="course-bottom">
+        <a href="motorcycles.html" class="syllabus">Plan Details <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="apply.html" class="btn-prime btn-sm">Apply Now</a>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:40px"><a href="motorcycles.html" class="btn-outline">View All Motorcycles</a></div>
+</section>
+
+<!-- GALLERY -->
+<section id="facilities" class="section bg-soft">
+  <div class="section-header">
+    <h2>Motos Ready for Financing</h2>
+    <p>A look at some of the motorcycles currently available through our financing plans.</p>
+  </div>
+  <div class="facility-grid">
+    <div class="facility"><img src="s1.jpeg" alt="Motorcycle" /></div>
+    <div class="facility"><img src="s2.jpeg" alt="Motorcycle" /></div>
+    <div class="facility"><img src="s3.jpeg" alt="Motorcycle" /></div>
+    <div class="facility"><img src="s4.jpeg" alt="Motorcycle" /></div>
+    <div class="facility"><img src="s5.jpeg" alt="Motorcycle" /></div>
+    <div class="facility"><img src="s7.jpeg" alt="Motorcycle" /></div>
+  </div>
+  <div style="text-align:center;margin-top:40px"><a href="gallery.html" class="btn-outline">See More Photos</a></div>
+</section>
+
+<!-- CTA BAND (APPLICATION) -->
+<section class="cta-band">
+  <div class="cta-blob blob1"></div>
+  <div class="cta-blob blob2"></div>
+  <div class="cta-inner">
+    <div class="cta-text">
+      <span class="cta-pill"><i class="fa-solid fa-bullhorn"></i> Applications Open</span>
+      <h2>Ready to Own Your Moto?</h2>
+      <p>Don't wait to save the full price. Apply today with a small deposit and start earning on your own motorcycle this week.</p>
+    </div>
+    <div class="cta-buttons">
+      <a href="apply.html" class="cta-apply"><i class="fa-solid fa-paper-plane"></i> Apply Now</a>
+      <a href="#motorcycles" class="cta-explore">View Motorcycles <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section-tight partners">
+  <p class="partners-label">Trusted by Leading Dealers & Insurers</p>
+  <div class="partners-row">
+    <i class="fa-solid fa-shield-halved"></i>
+    <i class="fa-solid fa-motorcycle"></i>
+    <i class="fa-solid fa-building-columns"></i>
+    <i class="fa-solid fa-file-contract"></i>
+    <i class="fa-solid fa-handshake"></i>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-blue">
+  <div class="section-header">
+    <h2>Testimonies</h2>
+    <p>Real stories from riders who are now earning on motorcycles they financed with us.</p>
+  </div>
+  <div class="testimonial-wrap">
+    <div class="testimonial-track" id="testimonialTrack">
+
+      <div class="testimonial active">
+        <div class="testi-avatar"><img src="sadi.jpeg" alt="Mugisha Eric" /></div>
+        <i class="fa-solid fa-quote-left quote-i"></i>
+        <blockquote>"I only had a small deposit saved up. Terimbere Finance got me on a moto the same week, and I've been paying it off from my daily fares ever since."</blockquote>
+        <p class="testi-name">Your Motari</p>
+        <p class="testi-role">Umu Motari, Kigali</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1200&q=80" alt="Jean-Paul Habimana" /></div>
+        <i class="fa-solid fa-quote-left quote-i"></i>
+        <blockquote>"The weekly payments actually match how I earn, so I never fell behind. I finished paying off my moto in under two years."</blockquote>
+        <p class="testi-name">Jean-Paul Habimana</p>
+        <p class="testi-role">Delivery Rider, Musanze</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80" alt="Patrick Niyonsenga" /></div>
+        <i class="fa-solid fa-quote-left quote-i"></i>
+        <blockquote>"My application was approved in a day. The team explained every fee upfront, so there were no surprises later."</blockquote>
+        <p class="testi-name">Patrick Niyonsenga</p>
+        <p class="testi-role">Boda-Boda Rider, Huye</p>
+      </div>
+
+    </div>
+    <div class="slide-dots light" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section bg-soft">
+  <div class="section-header"><h2>Frequently Asked Questions</h2></div>
+  <div class="faq-list">
+
+    <div class="faq-item open">
+      <div class="faq-question"><span>What do I need to apply?</span><i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-answer">A valid ID, proof of income or a co-signer, and a deposit of 20–25% of the motorcycle's price. Our advisors will guide you through the rest.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question"><span>How are the payments structured?</span><i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-answer">You can choose weekly or monthly installments over 12 to 24 months, sized around what riders typically earn on that route.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question"><span>Is the motorcycle insured and registered?</span><i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes. Every motorcycle we finance includes first-year insurance and full registration before it's handed over to you.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question"><span>What happens if I miss a payment?</span><i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-answer">Contact our team as soon as possible — we work with riders on a case-by-case basis to adjust the schedule rather than repossess the moto.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LATEST NEWS -->
+<section class="section">
+  <div class="section-header">
+    <h2>Latest News & Updates</h2>
+    <p>New models, partner branches, and rider success stories from across Rwanda.</p>
+  </div>
+  <div class="news-grid">
+
+    <article class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=1200&q=80" alt="New branch opening" />
+        <span class="news-tag">Branches</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span><i class="fa-regular fa-calendar"></i> June 2026</span>
+          <span><i class="fa-regular fa-user"></i> Terimbere Finance</span>
+        </div>
+        <h3>A new branch is now open in Musanze</h3>
+        <p>Riders in the Northern Province can now apply, get approved, and pick up their motorcycle without traveling to Kigali.</p>
+        <a href="#" class="news-link">Read full story <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1601517742677-767b1e577f3b?w=1200&q=80" alt="New moto models" />
+        <span class="news-tag">Motorcycles</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span><i class="fa-regular fa-calendar"></i> May 2026</span>
+          <span><i class="fa-regular fa-user"></i> Terimbere Finance</span>
+        </div>
+        <h3>Two new models added to our financing plans</h3>
+        <p>The Haojue DK150 and an upgraded Bajaj Boxer are now available with the same low deposit and flexible terms.</p>
+        <a href="#" class="news-link">Read full story <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=1200&q=80" alt="Rider milestone" />
+        <span class="news-tag">Stories</span>
+      </div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span><i class="fa-regular fa-calendar"></i> April 2026</span>
+          <span><i class="fa-regular fa-user"></i> Terimbere Finance</span>
+        </div>
+        <h3>500 riders now fully own their motorcycles</h3>
+        <p>A growing number of riders have completed their payment plans early thanks to steady weekly earnings.</p>
+        <a href="#" class="news-link">Read full story <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col brand-col">
+      <a href="#home" class="footer-logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJHGTOAk1H5afQac9RsnuEAIPewemYXisf_9KSDrZBnw&s" alt="Terimbere Finance logo" />
+        TERIMBERE FINANCE
+      </a>
+      <p>Motorcycle financing designed for riders — low deposit, flexible payments, and a moto that starts earning for you from day one.</p>
+      <div class="socials">
+        <a href="#" aria-label="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="youtube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore<span></span></h4>
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
+        <li><a href="motorcycles.html"><i class="fa-solid fa-angle-right"></i> Motorcycles</a></li>
+        <li><a href="faq.html"><i class="fa-solid fa-angle-right"></i> FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Financing<span></span></h4>
+      <ul>
+        <li><a href="apply.html"><i class="fa-solid fa-angle-right"></i> Apply Now</a></li>
+        <li><a href="motorcycles.html"><i class="fa-solid fa-angle-right"></i> Payment Plans</a></li>
+        <li><a href="faq.html"><i class="fa-solid fa-angle-right"></i> How It Works</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact<span></span></h4>
+      <p><i class="fa-solid fa-location-dot"></i> KN 202 St, Kigali, Rwanda</p>
+      <p><i class="fa-solid fa-phone"></i> <a href="tel:+250788000000">+250 788 000 000</a></p>
+      <p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@terimberefinance.rw">info@terimberefinance.rw</a></p>
+      <p><i class="fa-regular fa-clock"></i> Mon – Sat, 8:00 – 18:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Terimbere Finance. All rights reserved.</span>
+    <span>Own Your Moto, Pay As You Grow.</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/250788000000?text=Hello%2C%20I%20am%20interested%20in%20financing%20a%20motorcycle" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with us on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- APPLY POPUP -->
+<div class="apply-popup-overlay" id="applyPopup">
+  <div class="apply-popup">
+    <button class="apply-popup-close" id="applyPopupClose" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img class="apply-popup-img" src="sadi.jpeg" alt="Motorcycle ready for financing" />
+    <div class="apply-popup-body">
+      <h3>You can apply for a moto now!</h3>
+      <p>Low deposit, fast approval, and flexible weekly payments. Start riding your own motorcycle this week.</p>
+      <a href="apply.html" class="btn-prime">Apply Now</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ HAMBURGER ============ */
+const hamb = document.getElementById('hamburgerBtn');
+const nav = document.getElementById('mainNav');
+const icon = document.getElementById('hamburgerIcon');
+hamb.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  icon.className = nav.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  icon.className = 'fa-solid fa-bars';
+}));
+
+/* ============ HERO SLIDER ============ */
+const slides = document.querySelectorAll('.hero-slider .slide');
+const heroDots = document.getElementById('heroDots');
+let heroIdx = 0;
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  if (i === 0) b.classList.add('active');
+  b.addEventListener('click', () => setHero(i));
+  heroDots.appendChild(b);
+});
+function setHero(i) {
+  heroIdx = i;
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  heroDots.querySelectorAll('button').forEach((b, k) => b.classList.toggle('active', k === i));
+}
+setInterval(() => setHero((heroIdx + 1) % slides.length), 6000);
+
+/* ============ TESTIMONIAL SLIDER ============ */
+const track = document.getElementById('testimonialTrack');
+const testiDots = document.getElementById('testiDots');
+const testiNodes = track.querySelectorAll('.testimonial');
+testiNodes.forEach((_, i) => {
+  const b = document.createElement('button');
+  if (i === 0) b.classList.add('active');
+  b.addEventListener('click', () => setTesti(i));
+  testiDots.appendChild(b);
+});
+let testiIdx = 0;
+function setTesti(i) {
+  testiIdx = i;
+  testiNodes.forEach((n, k) => n.classList.toggle('active', k === i));
+  testiDots.querySelectorAll('button').forEach((b, k) => b.classList.toggle('active', k === i));
+}
+setInterval(() => setTesti((testiIdx + 1) % testiNodes.length), 6000);
+
+/* ============ FAQ ACCORDION ============ */
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+
+/* ============ COUNT-UP (looping) ============ */
+const metrics = document.querySelectorAll('.metric h3');
+function startCount(el) {
+  const target = +el.dataset.count;
+  const suffix = el.dataset.suffix || '';
+  const duration = 4000;
+  let start = performance.now();
+  function tick(t) {
+    const elapsed = (t - start) % duration;
+    const p = elapsed / duration;
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+metrics.forEach(startCount);
+
+/* ============ APPLY POPUP: every 3 minutes ============ */
+const applyPopup = document.getElementById('applyPopup');
+const applyPopupClose = document.getElementById('applyPopupClose');
+const POPUP_INTERVAL_MS = 3 * 60 * 1000; // 3 minutes
+
+function openApplyPopup() {
+  applyPopup.classList.add('show');
+}
+function closeApplyPopup() {
+  applyPopup.classList.remove('show');
+}
+applyPopupClose.addEventListener('click', closeApplyPopup);
+applyPopup.addEventListener('click', (e) => {
+  if (e.target === applyPopup) closeApplyPopup();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeApplyPopup();
+});
+
+setInterval(openApplyPopup, POPUP_INTERVAL_MS);
+</script>
+</body>
+</html>
